@@ -1,0 +1,295 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sensindicator 0.3.14\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-13 00:00+0000\n"
+"PO-Revision-Date: 2026-04-13 00:00+0000\n"
+"Last-Translator: OpenCode\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "--kind requires a value"
+msgstr "--kind требует значение"
+
+msgid "--instance requires a value"
+msgstr "--instance требует значение"
+
+msgid "--sensor requires a value"
+msgstr "--sensor требует значение"
+
+msgid "--config requires a value"
+msgstr "--config требует значение"
+
+msgid "Unknown option: %s"
+msgstr "Неизвестный параметр: %s"
+
+msgid "Usage:\n"
+msgstr "Использование:\n"
+
+msgid "sensindicator (%s)"
+msgstr "sensindicator (%s)"
+
+msgid "Sensor: n/a"
+msgstr "Датчик: н/д"
+
+msgid "Value: n/a"
+msgstr "Значение: н/д"
+
+msgid "Manage Indicators"
+msgstr "Управление индикаторами"
+
+msgid "Indicator Preferences"
+msgstr "Параметры индикатора"
+
+msgid "Preferences"
+msgstr "Параметры"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "No sensor selected"
+msgstr "Датчик не выбран"
+
+msgid "Sensor: %s"
+msgstr "Датчик: %s"
+
+msgid "Value: %s"
+msgstr "Значение: %s"
+
+msgid "Failed to initialize sensor backend: %s\n"
+msgstr "Не удалось инициализировать backend датчиков: %s\n"
+
+msgid "No sensors found\n"
+msgstr "Датчики не найдены\n"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Sensor"
+msgstr "Датчик"
+
+msgid "Kind"
+msgstr "Тип"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Autostart"
+msgstr "Автозапуск"
+
+msgid "New"
+msgstr "Создать"
+
+msgid "Create a new indicator config."
+msgstr "Создать новую конфигурацию индикатора."
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Edit selected indicator settings."
+msgstr "Редактировать настройки выбранного индикатора."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete selected indicator config and autostart entry."
+msgstr "Удалить конфигурацию выбранного индикатора и запись автозапуска."
+
+msgid "Launch"
+msgstr "Запустить"
+
+msgid "Start selected indicator now."
+msgstr "Запустить выбранный индикатор сейчас."
+
+msgid "On"
+msgstr "Вкл"
+
+msgid "Off"
+msgstr "Выкл"
+
+msgid "%u indicator(s)"
+msgstr "Индикаторов: %u"
+
+msgid "No indicators yet. Create your first one."
+msgstr "Пока нет индикаторов. Создайте первый."
+
+msgid "Double-click to edit. Tray icon order follows alphabetical name sort."
+msgstr "Двойной клик для редактирования. Порядок иконок в трее — по алфавиту имён."
+
+msgid "Tray icon order follows alphabetical name sort."
+msgstr "Порядок иконок в трее определяется сортировкой по имени."
+
+msgid "New indicator"
+msgstr "Новый индикатор"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Fan"
+msgstr "Вентилятор"
+
+msgid "Voltage"
+msgstr "Напряжение"
+
+msgid "Created indicator '%s'"
+msgstr "Индикатор '%s' создан"
+
+msgid "Enter indicator name."
+msgstr "Введите имя индикатора."
+
+msgid "Saved and applied to indicator '%s'"
+msgstr "Сохранено и применено к индикатору '%s'"
+
+msgid "Saved '%s'. Running indicator not found."
+msgstr "'%s' сохранен. Запущенный индикатор не найден."
+
+msgid "Delete indicator '%s'?"
+msgstr "Удалить индикатор '%s'?"
+
+msgid "Config and autostart entry will be removed. Running indicator process will not be terminated."
+msgstr "Конфигурация и запись автозапуска будут удалены. Запущенный процесс индикатора остановлен не будет."
+
+msgid "Unable to delete indicator '%s'"
+msgstr "Не удалось удалить индикатор '%s'"
+
+msgid "Deleted indicator '%s'"
+msgstr "Индикатор '%s' удален"
+
+msgid "Started indicator '%s'"
+msgstr "Индикатор '%s' запущен"
+
+msgid "Unable to start indicator: %s"
+msgstr "Не удалось запустить индикатор: %s"
+
+msgid "Unable to update autostart for '%s'"
+msgstr "Не удалось обновить автозапуск для '%s'"
+
+msgid "Unable to save indicator '%s'"
+msgstr "Не удалось сохранить индикатор '%s'"
+
+msgid "%s autostart for '%s'"
+msgstr "%s автозапуск для '%s'"
+
+msgid "Enabled"
+msgstr "Включен"
+
+msgid "Disabled"
+msgstr "Выключен"
+
+msgid "Indicator settings"
+msgstr "Настройки индикатора"
+
+msgid "Indicator name. Tray icon order follows alphabetical name sort."
+msgstr "Имя индикатора. Порядок иконок в трее определяется сортировкой по имени."
+
+msgid "Launch this indicator automatically on login."
+msgstr "Запускать этот индикатор автоматически при входе."
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Filter the sensor list by sensor type."
+msgstr "Фильтровать список датчиков по типу."
+
+msgid "Sensor used by this indicator. Names are taken from libsensors."
+msgstr "Датчик, используемый этим индикатором. Имена берутся из libsensors."
+
+msgid "Refresh (ms)"
+msgstr "Обновление (мс)"
+
+msgid "How often sensor value is refreshed."
+msgstr "Как часто обновляется значение датчика."
+
+msgid "Thresholds"
+msgstr "Пороги"
+
+msgid "Warn"
+msgstr "Предупреждение"
+
+msgid "Temperature where state changes from normal to warning."
+msgstr "Температура, при которой состояние меняется с нормального на предупреждение."
+
+msgid "Crit"
+msgstr "Критическое"
+
+msgid "Temperature where state changes from warning to critical."
+msgstr "Температура, при которой состояние меняется с предупреждения на критическое."
+
+msgid "rollback"
+msgstr "откат"
+
+msgid "Degrees below threshold to return to normal. Prevents icon flickering."
+msgstr "На сколько °C должна упасть температура ниже порога, чтобы вернуться в норму. Предотвращает мерцание иконки."
+
+msgid "Degrees below threshold to drop from critical to warning. Prevents icon flickering."
+msgstr "На сколько °C должна упасть температура ниже порога, чтобы перейти из красного в жёлтый. Предотвращает мерцание иконки."
+
+msgid "Show degree mark for temperatures"
+msgstr "Показывать знак градуса для температур"
+
+msgid "Append degree mark to numeric icon text for temperature sensors."
+msgstr "Добавлять знак градуса к числу на иконке для температурных датчиков."
+
+msgid "Configure the selected indicator and its autostart behavior."
+msgstr "Настройка выбранного индикатора и его автозапуска."
+
+msgid "select a sensor"
+msgstr "выберите датчик"
+
+msgid "Discard unsaved changes?"
+msgstr "Отменить несохраненные изменения?"
+
+msgid "You have unsaved changes in preferences."
+msgstr "У вас есть несохраненные изменения в параметрах."
+
+msgid "Keep editing"
+msgstr "Продолжить редактирование"
+
+msgid "Discard"
+msgstr "Отменить"
+
+msgid "Saved and applied."
+msgstr "Сохранено и применено."
+
+msgid "Saved and applied to running indicator when available."
+msgstr "Сохранено и применено к запущенному индикатору, если он доступен."
+
+msgid "Saved."
+msgstr "Сохранено."
+
+msgid "Unable to save settings."
+msgstr "Не удалось сохранить настройки."
+
+msgid "Unable to update autostart settings."
+msgstr "Не удалось обновить настройки автозапуска."
+
+msgid "Reading sensors…"
+msgstr "Чтение датчиков…"
+
+msgid "Indicator"
+msgstr "Индикатор"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Save and apply settings."
+msgstr "Сохранить и применить настройки."
+
+msgid "temp"
+msgstr "темп."
+
+msgid "fan"
+msgstr "вент."
+
+msgid "volt"
+msgstr "напр."

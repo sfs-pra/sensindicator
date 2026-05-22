@@ -1,0 +1,239 @@
+.TH SENSINDICATOR 1 "May 22, 2026" "sensindicator 0.3.14" "User Commands"
+.SH NAME
+sensindicator \- GTK3 tray indicator for libsensors values
+.SH SYNOPSIS
+.B sensindicator
+.B \-\-list\-sensors
+.RB [ \-\-kind\ \fItemp\fR|\fIfan\fR|\fIvolt\fR ]
+.RB [ \-\-verbose ]
+.br
+.B sensindicator
+.B \-\-manage\-instances
+.br
+.B sensindicator
+.RB [ \-\-instance
+.IR NAME ]
+.RB [ \-\-sensor
+.IR ID ]
+.RB [ \-\-config
+.IR PATH ]
+.SH DESCRIPTION
+.B sensindicator
+is a small GTK3 utility that reads values from
+.BR libsensors (3)
+and publishes them as a StatusNotifierItem (SNI) tray icon. It is intended for
+bars and panels that speak the freedesktop / KDE SNI protocol, such as
+.BR sfwbar (1),
+waybar, taffybar, KDE Plasma and GNOME with the AppIndicator extension.
+.PP
+The program runs in one of three mutually exclusive modes selected on the
+command line:
+.TP
+.B list mode
+.RB ( \-\-list\-sensors )
+Print the detected sensors and current values to standard output and exit.
+This mode does not require a display server or a tray host.
+.TP
+.B manager mode
+.RB ( \-\-manage\-instances )
+Open a GTK window that lets the user create, edit, remove and autostart
+indicator instances.
+.TP
+.B indicator mode
+(default)
+Run a single indicator instance identified by
+.BR \-\-instance .
+The icon updates at the configured interval and changes between the
+.IR normal ,
+.IR warn ,
+.I crit
+and
+.I missing
+states based on the configured thresholds.
+.SH OPTIONS
+.TP
+.B \-\-list\-sensors
+List detected sensors and exit. Output columns are name, kind, current value
+and stable sensor ID. Sensors are sorted first by kind
+.RI ( temp ,
+.IR fan ,
+.IR volt )
+and then by name.
+.TP
+.BI \-\-kind " KIND"
+Restrict
+.B \-\-list\-sensors
+output to one kind:
+.BR temp ,
+.B fan
+or
+.BR volt .
+.TP
+.B \-\-manage\-instances
+Open the GTK instance manager window and exit when it is closed.
+.TP
+.BI \-\-instance " NAME"
+Select the configuration profile to load. The default is
+.IR default .
+The name is used to derive the config file path
+.RI ( ~/.config/sensindicator/instances/ NAME .ini )
+and the per-instance D-Bus name. Characters outside
+.RB [ A\-Za\-z0\-9_ ]
+are mapped to
+.B _
+when forming the D-Bus name.
+.TP
+.BI \-\-sensor " ID"
+Override the sensor ID stored in the configuration for this run. Useful for
+ad-hoc launches without editing the config file.
+.TP
+.BI \-\-config " PATH"
+Load the configuration from
+.I PATH
+instead of the default location.
+.TP
+.B \-\-verbose
+In list mode, print labelled columns instead of plain ones.
+.TP
+.BR \-h ", " \-\-help
+Print a short usage summary and exit.
+.SH SINGLE-INSTANCE BEHAVIOUR
+Each indicator instance owns a D-Bus name
+.RI ( io.sensindicator.Instance. NAME )
+on the session bus and exposes the interface
+.I io.sensindicator.Instance1
+with
+.B Quit
+and
+.B ReloadConfig
+methods on object path
+.IR /io/sensindicator/Instance .
+.PP
+Launching
+.B sensindicator
+with the same
+.B \-\-instance
+value while another copy is running asks the previous process to quit and
+waits up to about two seconds before taking over the bus name. This makes
+re-running the command idempotent.
+.SH CONFIGURATION
+Configuration files are plain GLib KeyFile (INI) files at
+.IR ~/.config/sensindicator/instances/ NAME .ini .
+The recognised groups and keys are:
+.PP
+.RS
+[instance]
+.br
+id = NAME
+.br
+name = display name
+.br
+autostart = true|false
+.PP
+[sensor]
+.br
+id = libsensors/<chip>/<feature>/<input>
+.br
+kind = temp|fan|volt
+.PP
+[display]
+.br
+show_label = true|false
+.br
+label_format = format string, e.g. {value:.0f}C
+.br
+show_degree = true|false
+.PP
+[thresholds]
+.br
+warn = double
+.br
+crit = double
+.br
+warn_hysteresis = double >= 0
+.br
+crit_hysteresis = double >= 0
+.PP
+[update]
+.br
+interval_ms = integer, clamped to a minimum of 250
+.RE
+.PP
+The
+.B warn
+threshold must be strictly less than
+.BR crit .
+The poll interval is clamped to at least 250 ms even if a lower value is
+written to the file.
+.SH FILES
+.TP
+.I ~/.config/sensindicator/instances/NAME.ini
+Per-instance configuration.
+.TP
+.I /usr/bin/sensindicator-autostart.sh
+Helper script that starts every instance with
+.B autostart=true
+in alphabetical order of the configured display name, with a 0.3 s gap
+between launches.
+.TP
+.I /usr/share/applications/sensindicator.desktop
+Desktop entry that launches the manager mode.
+.SH ENVIRONMENT
+.TP
+.B XDG_CONFIG_HOME
+If set, replaces
+.I ~/.config
+as the configuration root.
+.TP
+.B LANG, LC_ALL, LC_MESSAGES
+Standard locale variables. Russian translations are shipped; other locales
+fall back to English.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+Could not initialise the libsensors backend or another runtime error
+occurred.
+.TP
+.B 2
+Invalid command-line arguments. A usage summary is printed to standard error.
+.SH EXAMPLES
+List all detected temperature sensors:
+.PP
+.RS
+.nf
+sensindicator \-\-list\-sensors \-\-kind temp \-\-verbose
+.fi
+.RE
+.PP
+Run an indicator for the CPU package temperature using a profile named
+.IR cpu :
+.PP
+.RS
+.nf
+sensindicator \-\-instance cpu
+.fi
+.RE
+.PP
+Run an ad-hoc indicator without a saved profile, pointing at an NVMe sensor:
+.PP
+.RS
+.nf
+sensindicator \-\-instance ssd \\
+  \-\-sensor "libsensors/nvme\-pci\-0200/Composite/temp1_input"
+.fi
+.RE
+.PP
+Open the instance manager:
+.PP
+.RS
+.nf
+sensindicator \-\-manage\-instances
+.fi
+.RE
+.SH SEE ALSO
+.BR sensors (1),
+.BR libsensors (3),
+.BR dbus\-send (1)

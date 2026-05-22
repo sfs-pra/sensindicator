@@ -1,0 +1,6 @@
+src/cli_options.vala
+src/indicator_runtime.vala
+src/main.vala
+src/manage_instances_application.vala
+src/manage_instances_window.vala
+src/preferences_window.vala

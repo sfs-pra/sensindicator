@@ -1,0 +1,2 @@
+public const string I18N_DOMAIN = @I18N_DOMAIN@;
+public const string I18N_LOCALE_DIR = @I18N_LOCALE_DIR@;
